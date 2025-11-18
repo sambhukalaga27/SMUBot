@@ -56,7 +56,7 @@ def generate_response(query, retrieved_chunks):
     """
 
     try:
-        model = genai.GenerativeModel("gemini-2.0-flash")
+        model = genai.GenerativeModel("gemini-2.5-flash-live")
         response = model.generate_content(prompt)
 
         if response and response.candidates:
@@ -157,4 +157,5 @@ if query:
 
     # Store bot message in chat history
     st.session_state.messages.append({"role": "assistant", "content": response})
+
 
